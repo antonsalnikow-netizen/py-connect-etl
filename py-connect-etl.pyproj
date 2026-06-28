@@ -31,6 +31,7 @@
     <Compile Include="py_connect_etl\types.py" />
     <Compile Include="py_connect_etl\__init__.py" />
     <Compile Include="test\test_client.py" />
+    <Compile Include="test\test_client_monkeypatch_simulation.py" />
     <Compile Include="test\test_config.py" />
     <Compile Include="test\test_pipeline.py" />
   </ItemGroup>
