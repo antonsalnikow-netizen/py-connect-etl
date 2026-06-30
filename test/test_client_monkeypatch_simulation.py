@@ -1,5 +1,3 @@
-# tests/sources/rest/test_rest_client.py
-
 import pytest
 import requests
 
@@ -40,7 +38,7 @@ def setup_fake_config(monkeypatch, retry_policy: RetryPolicy | None = None):
 
 
 def setup_fake_sleep(monkeypatch):
-    def fake_sleep(seconds):
+    def fake_sleep(_seconds):
         pass
 
     monkeypatch.setattr("time.sleep", fake_sleep)
@@ -104,7 +102,7 @@ def test_do_query_401_is_not_retried(monkeypatch):
 
     calls = 0
 
-    def fake_get(url, params, headers, timeout):
+    def fake_get(_url, _params, _headers, _timeout):
         nonlocal calls
         calls += 1
         return FakeResponse("Unauthorized", status_code=401)
@@ -125,7 +123,7 @@ def test_do_query_403_is_not_retried(monkeypatch):
 
     calls = 0
 
-    def fake_get(url, params, headers, timeout):
+    def fake_get(_url, _params, _headers, _timeout):
         nonlocal calls
         calls += 1
         return FakeResponse("Forbidden", status_code=403)
@@ -146,7 +144,7 @@ def test_do_query_404_is_not_retried(monkeypatch):
 
     calls = 0
 
-    def fake_get(url, params, headers, timeout):
+    def fake_get(_url, _params, _headers, _timeout):
         nonlocal calls
         calls += 1
         return FakeResponse("Not found", status_code=404)
@@ -168,7 +166,7 @@ def test_do_query_429_is_retried_then_success(monkeypatch):
 
     calls = 0
 
-    def fake_get(url, params, headers, timeout):
+    def fake_get(_url, _params, _headers, _timeout):
         nonlocal calls
         calls += 1
 
@@ -194,7 +192,7 @@ def test_do_query_500_is_retried_then_success(monkeypatch):
 
     calls = 0
 
-    def fake_get(url, params, headers, timeout):
+    def fake_get(_url, _params, _headers, _timeout):
         nonlocal calls
         calls += 1
 
@@ -229,7 +227,7 @@ def test_do_query_500_fails_after_all_attempts(monkeypatch):
 
     calls = 0
 
-    def fake_get(url, params, headers, timeout):
+    def fake_get(_url, _params, _headers, _timeout):
         nonlocal calls
         calls += 1
         return FakeResponse("Server error", status_code=500)
@@ -251,7 +249,7 @@ def test_do_query_timeout_is_retried_then_success(monkeypatch):
 
     calls = 0
 
-    def fake_get(url, params, headers, timeout):
+    def fake_get(_url, _params, _headers, _timeout):
         nonlocal calls
         calls += 1
 
@@ -286,7 +284,7 @@ def test_do_query_timeout_fails_after_all_attempts(monkeypatch):
 
     calls = 0
 
-    def fake_get(url, params, headers, timeout):
+    def fake_get(_url, _params, _headers, _timeout):
         nonlocal calls
         calls += 1
         raise requests.Timeout("Request timed out")
@@ -308,7 +306,7 @@ def test_do_query_connection_error_is_retried_then_success(monkeypatch):
 
     calls = 0
 
-    def fake_get(url, params, headers, timeout):
+    def fake_get(_url, _params, _headers, _timeout):
         nonlocal calls
         calls += 1
 

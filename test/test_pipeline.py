@@ -2,7 +2,7 @@ from collections.abc import Iterable
 
 from py_connect_etl.pipeline import Pipeline
 from py_connect_etl.types import Row
-from py_connect_etl.transformers.identity import IdentityTransformer
+from py_connect_etl.transforms.identity import IdentityTransform
 
 class MockSource :
     def __init__(self, mockdata):
@@ -25,7 +25,7 @@ class PrintDestination :
 
 class MockDestination :
     def __init__(self):
-        self.rows = [];
+        self.rows = []
 
     def load(self, rows: Iterable[Row]) -> None:
         self.rows = list(rows)
@@ -59,11 +59,12 @@ def test_pipeline_with_identity_transformer_keeps_rows_unchanged():
         ]
 
     src = MockSource(mockdata)
-    identitytransform = IdentityTransformer()
+    identitytransform = IdentityTransform()
     dest = MockDestination()
 
     pipe = Pipeline(src, identitytransform, dest)
     pipe.run()
 
     assert dest.rows == mockdata, f"Expected {mockdata}, got {dest.rows}"
+
 

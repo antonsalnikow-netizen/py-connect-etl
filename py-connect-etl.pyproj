@@ -4,7 +4,7 @@
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>79429ded-193c-4f0c-ba8d-b27f431a7dac</ProjectGuid>
     <ProjectHome>.</ProjectHome>
-    <StartupFile>test\test_client.py</StartupFile>
+    <StartupFile>py_connect_etl\main.py</StartupFile>
     <SearchPath>
     </SearchPath>
     <WorkingDirectory>.</WorkingDirectory>
@@ -21,26 +21,40 @@
     <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="py_connect_etl\cli.py" />
+    <Compile Include="py_connect_etl\destinations\csv.py" />
+    <Compile Include="py_connect_etl\destinations\file.py" />
+    <Compile Include="py_connect_etl\destinations\memory.py" />
+    <Compile Include="py_connect_etl\logging_config.py" />
     <Compile Include="py_connect_etl\config.py" />
+    <Compile Include="py_connect_etl\destinations\console.py" />
+    <Compile Include="py_connect_etl\destinations\jsonl.py" />
+    <Compile Include="py_connect_etl\destinations\__init__.py" />
+    <Compile Include="py_connect_etl\main.py" />
+    <Compile Include="py_connect_etl\mapping\dto_materializer.py" />
     <Compile Include="py_connect_etl\pipeline.py" />
     <Compile Include="py_connect_etl\sources\rest\client.py" />
+    <Compile Include="py_connect_etl\sources\tomorrow\dto\weather_forecast_models.py" />
+    <Compile Include="py_connect_etl\sources\tomorrow\weather_forecast.py" />
     <Compile Include="py_connect_etl\sources\__init__.py" />
-    <Compile Include="py_connect_etl\transformers\identity.py" />
-    <Compile Include="py_connect_etl\transformers\__init__.py" />
+    <Compile Include="py_connect_etl\transforms\identity.py" />
+    <Compile Include="py_connect_etl\transforms\__init__.py" />
     <Compile Include="py_connect_etl\types.py" />
     <Compile Include="py_connect_etl\__init__.py" />
     <Compile Include="test\test_client.py" />
     <Compile Include="test\test_client_monkeypatch_simulation.py" />
     <Compile Include="test\test_config.py" />
     <Compile Include="test\test_pipeline.py" />
+    <Compile Include="test\test_tomorrow_weather_forecast.py" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="py_connect_etl\" />
+    <Folder Include="py_connect_etl\mapping\" />
+    <Folder Include="py_connect_etl\destinations\" />
     <Folder Include="py_connect_etl\sources\" />
     <Folder Include="py_connect_etl\sources\tomorrow\" />
     <Folder Include="py_connect_etl\sources\rest\" />
-    <Folder Include="py_connect_etl\transformers\" />
+    <Folder Include="py_connect_etl\sources\tomorrow\dto\" />
+    <Folder Include="py_connect_etl\transforms\" />
     <Folder Include="test\" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
