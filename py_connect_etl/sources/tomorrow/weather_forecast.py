@@ -3,9 +3,8 @@ from collections.abc import Iterable
 from decimal import Decimal
 from typing import Any
 
-from py_connect_etl.config import TomorrowApiConfig
 from py_connect_etl.mapping.dto_materializer import DtoMaterializer
-from py_connect_etl.sources.rest.client import RestClient
+from py_connect_etl.rest.client import RestClient
 from py_connect_etl.sources.tomorrow.dto.weather_forecast_models import (
     TomorrowForecastDailyValuesRawDto,
     TomorrowForecastHourlyValuesRawDto,
@@ -15,6 +14,7 @@ from py_connect_etl.sources.tomorrow.dto.weather_forecast_models import (
     TomorrowForecastTimestep,
     TomorrowForecastValuesRawDto,
 )
+
 
 
 class TomorrowWeatherForecastSource:
@@ -43,7 +43,6 @@ class TomorrowWeatherForecastSource:
             endpoint="weather/forecast",
             query={
                 "location": location,
-                "apikey": TomorrowApiConfig.api_key(),
                 "timesteps": ",".join(self.timesteps),
                 "units": self.units,
             },

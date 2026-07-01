@@ -2,7 +2,7 @@ import pytest
 import requests
 
 from py_connect_etl.config import RetryPolicy, TomorrowApiConfig
-from py_connect_etl.sources.rest.client import HttpMethod, RestClient
+from py_connect_etl.rest.client import HttpMethod, RestClient
 
 
 class FakeResponse:

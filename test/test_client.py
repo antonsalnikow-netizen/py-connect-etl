@@ -1,7 +1,7 @@
 import json
 
 from py_connect_etl.config import TomorrowApiConfig
-from py_connect_etl.sources.rest.client import RestClient
+from py_connect_etl.rest.client import RestClient
 
 
 def test_tomorrow_forecast_real_api():

@@ -2,7 +2,7 @@ from dataclasses import fields, is_dataclass
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from types import UnionType
-from typing import Any, TypeVar, Union, cast, get_args, get_origin
+from typing import Any, TypeVar, Union, get_args, get_origin
 
 
 T = TypeVar("T")
@@ -17,8 +17,6 @@ class DtoMaterializer:
     ) -> T:
         if (not is_dataclass(dto_type)):
             raise TypeError(f"{dto_type!r} is not a dataclass type")
-
-        dataclass_type = cast(Any, dto_type)
 
         kwargs = {}
 

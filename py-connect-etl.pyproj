@@ -11,6 +11,13 @@
     <OutputPath>.</OutputPath>
     <Name>py-connect-etl</Name>
     <RootNamespace>py-connect-etl</RootNamespace>
+    <IsWindowsApplication>False</IsWindowsApplication>
+    <TestFramework>pytest</TestFramework>
+    <UnitTestPattern>test*.py</UnitTestPattern>
+    <UnitTestRootDirectory>.</UnitTestRootDirectory>
+    <LaunchProvider>Standard Python launcher</LaunchProvider>
+    <CommandLineArguments>--config configs/tomorrow_forecast.json</CommandLineArguments>
+    <EnableNativeCodeDebugging>False</EnableNativeCodeDebugging>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
     <DebugSymbols>true</DebugSymbols>
@@ -32,9 +39,10 @@
     <Compile Include="py_connect_etl\main.py" />
     <Compile Include="py_connect_etl\mapping\dto_materializer.py" />
     <Compile Include="py_connect_etl\pipeline.py" />
-    <Compile Include="py_connect_etl\sources\rest\client.py" />
+    <Compile Include="py_connect_etl\rest\client.py" />
     <Compile Include="py_connect_etl\sources\tomorrow\dto\weather_forecast_models.py" />
     <Compile Include="py_connect_etl\sources\tomorrow\weather_forecast.py" />
+    <Compile Include="py_connect_etl\sources\tomorrow\weather_forecast_parallel.py" />
     <Compile Include="py_connect_etl\sources\__init__.py" />
     <Compile Include="py_connect_etl\transforms\identity.py" />
     <Compile Include="py_connect_etl\transforms\__init__.py" />
@@ -52,7 +60,7 @@
     <Folder Include="py_connect_etl\destinations\" />
     <Folder Include="py_connect_etl\sources\" />
     <Folder Include="py_connect_etl\sources\tomorrow\" />
-    <Folder Include="py_connect_etl\sources\rest\" />
+    <Folder Include="py_connect_etl\rest\" />
     <Folder Include="py_connect_etl\sources\tomorrow\dto\" />
     <Folder Include="py_connect_etl\transforms\" />
     <Folder Include="test\" />
